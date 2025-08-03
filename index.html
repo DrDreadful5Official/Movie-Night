@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Madness Family Night</title>
+</head>
+<body>
+    <div id="main">
+        <input type="text" id="name" class="main" placeholder="First name and last initial">
+        <input type="text" id="food" class="main" placeholder="Food and drinks">
+        <input type="text" id="movie" class="main" placeholder="Movie request">
+        <input type="text" id="music" class="main" placeholder="Music request">
+        <button id="login" class="main">Check status</button>
+    </div>
+
+    <label for="body" id="status"></label>
+
+    <style>
+        html {
+            margin: 0;
+            display: flex;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        #status {
+            height: 50%;
+            width: 50%;
+            z-index: 1;
+            color: white;
+            font-size: 200px;
+            pointer-events: none;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            position: fixed;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(black, red);
+            align-items: center;
+            justify-content: center;
+        }
+
+        #main {
+            margin: 0;
+            display: flex;
+            position: fixed;
+            height: 50%;
+            width: 60%;
+            border: solid .3px rgba(109, 109, 109, 0.5);
+            background-color: black;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px black;
+            border-radius: 15px;
+            gap: 10px;
+            z-index: 0;
+        }
+
+        .main {
+            padding: 20px;
+            display: flex;
+            border: solid .3px rgba(109, 109, 109, 0.5);
+            background-color: rgb(17, 17, 17);
+            color: white;
+            border-radius: 8px;
+            transition: .1s linear;
+            outline: none;
+        }
+
+        .main:hover {
+            background-color: rgb(30, 30, 30);
+            box-shadow: 0 0 25px red;
+        }
+
+        .main:active {
+            background-color: red;
+            box-shadow: 0 0 25px red;
+        }
+    </style>
+
+    <script>
+        const guests = ["Jay E","Nevaeh L","Pamela E","Angela E","Kailaya P","Kodi P","Kaiden P"]
+
+        function message() {
+            let webhook = "https://discord.com/api/webhooks/1401362354947493958/3StTtuHdbMrhXuiysmfWAirbMndhbhw7bp5SqKpH-aN4kDkG0ZBpdpoTxHIUysXJVesU"
+            let request = new XMLHttpRequest()
+
+            let name = document.getElementById("name").value
+            let food = document.getElementById("food").value
+            let movie = document.getElementById("movie").value
+            let music = document.getElementById("music").value
+
+            const contents = "Name: " + name + "\nFood: " + food + "\nMovie: " + movie + "\nMusic: " + music
+
+            request.open("POST", webhook)
+            request.setRequestHeader("Content-type", "application/json")
+
+            const params = {
+                content: contents
+            }
+
+            request.send(JSON.stringify(params))
+        }
+
+        function check_guest() {
+            if (guests.includes(document.getElementById("name").value)) {
+                document.getElementById("main").style.backgroundColor = "#0B6623"
+                console.log("YES!")
+                message()
+                return true
+            }
+            else {
+                document.getElementById("main").style.backgroundColor = "#800000"
+                console.log("NO!")
+                return false
+            }
+        }
+
+        document.getElementById("login").addEventListener("click", check_guest, false)
+    </script>
+</body>
+</html>
